@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block body %}
+<!-- POST ITEM PAGE: form to report a lost or found item.
+     'form' holds the old values so nothing is lost if there is an error. -->
+<div class="card">
+    <h2>Post an Item</h2>
+    <form method="post">
+        Type
+        <select name="type">
+            <option>Lost</option>
+            <option {{ 'selected' if form.get('type') == 'Found' }}>Found</option>
+        </select>
+
+        Title <input name="title" value="{{ form.get('title', '') }}">
+
+        <div class="row">
+            <div>Category
+                <select name="category">
+                    {% for c in categories %}
+                    <option {{ 'selected' if form.get('category') == c }}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>Location <input name="location" value="{{ form.get('location', '') }}"></div>
+            <div>Date <input type="date" name="item_date" value="{{ form.get('item_date', '') }}"></div>
+        </div>
+
+        Description <textarea name="description">{{ form.get('description', '') }}</textarea>
+
+        Secret detail (for FOUND items only, hidden from other students.
+        Example: lock-screen wallpaper or a sticker on the item)
+        <input name="secret_detail" value="{{ form.get('secret_detail', '') }}">
+
+        <button>Post</button>
+    </form>
+</div>
+{% endblock %}

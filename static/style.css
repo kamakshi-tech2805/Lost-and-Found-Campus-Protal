@@ -1,0 +1,38 @@
+/* Simple styling for the Lost and Found Portal */
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+
+/* top navigation bar */
+nav { background: #1f3a5f; padding: 12px 24px; display: flex; gap: 18px; align-items: center; }
+nav a { color: white; text-decoration: none; }
+nav .brand { font-weight: bold; margin-right: auto; }
+
+main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+
+/* white boxes that hold the content */
+.card { background: white; border-radius: 8px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px #0002; }
+
+/* form fields */
+input, select, textarea { padding: 8px; margin: 4px 0 10px; width: 100%; box-sizing: border-box; border: 1px solid #bbb; border-radius: 4px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row > * { flex: 1; min-width: 140px; }
+
+/* buttons */
+button, .btn { background: #1f3a5f; color: white; border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+button.red { background: #b3261e; }
+button.green { background: #2e7d32; }
+
+/* success and error messages */
+.flash { padding: 10px; border-radius: 4px; margin-bottom: 10px; }
+.flash.ok { background: #e0f2e1; }
+.flash.error { background: #fde0de; }
+
+/* coloured labels for type and status */
+.tag { padding: 2px 8px; border-radius: 10px; font-size: 12px; color: white; }
+.Lost { background: #c0392b; }
+.Found { background: #27ae60; }
+.UnderReview { background: #e69500; }
+.Claimed { background: #2980b9; }
+.Returned { background: #7f8c8d; }
+
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 6px; border-bottom: 1px solid #ddd; text-align: left; }

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block body %}
+<!-- ADMIN DASHBOARD -->
+
+<!-- Part 1: claims waiting for a decision -->
+<div class="card">
+    <h3>Pending claims</h3>
+    {% for c in pending %}
+    <div class="card">
+        <b>{{ c.title }}</b> claimed by {{ c.claimant }} ({{ c.email }})<br>
+        Stored secret detail: <b>{{ c.secret_detail }}</b><br>
+        Claimant's answer: <b>{{ c.answer }}</b><br>
+
+        <!-- Automatic check: do the secret and the answer look the same? -->
+        Auto-check:
+        {% if c.secret_detail.strip().lower() == c.answer.strip().lower() %}
+            <b style="color:green">MATCH</b>
+        {% else %}
+            <b style="color:#b3261e">NO MATCH</b>
+        {% endif %}
+
+        <!-- Approve and Reject buttons -->
+        <div class="row" style="margin-top:8px">
+            <form method="post" action="{{ url_for('decide_claim', claim_id=c.id, decision='approve') }}">
+                <button class="green">Approve</button>
+            </form>
+            <form method="post" action="{{ url_for('decide_claim', claim_id=c.id, decision='reject') }}">
+                <button class="red">Reject</button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+        <p>No pending claims.</p>
+    {% endfor %}
+</div>
+
+<!-- Part 2: users flagged after repeated rejected claims -->
+<div class="card">
+    <h3>Flagged users</h3>
+    {% for u in flagged %}
+        <p>{{ u.name }} ({{ u.email }}) &ndash; {{ u.rejected_count }} rejected claims
+            <form method="post" style="display:inline" action="{{ url_for('unflag', user_id=u.id) }}">
+                <button>Unflag</button>
+            </form>
+        </p>
+    {% else %}
+        <p>No flagged users.</p>
+    {% endfor %}
+</div>
+
+<!-- Part 3: all posts, with Return and Delete buttons -->
+<div class="card">
+    <h3>All posts</h3>
+    <table>
+        <tr><th>Title</th><th>Type</th><th>Status</th><th>Actions</th></tr>
+        {% for i in items %}
+        <tr>
+            <td><a href="{{ url_for('item_detail', item_id=i.id) }}">{{ i.title }}</a></td>
+            <td>{{ i.type }}</td>
+            <td>{{ i.status }}</td>
+            <td>
+                {% if i.status == 'Claimed' or i.status == 'Lost' %}
+                <form method="post" style="display:inline" action="{{ url_for('mark_returned', item_id=i.id) }}">
+                    <button class="green">Mark Returned</button>
+                </form>
+                {% endif %}
+                <form method="post" style="display:inline" action="{{ url_for('delete_item', item_id=i.id) }}">
+                    <button class="red">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

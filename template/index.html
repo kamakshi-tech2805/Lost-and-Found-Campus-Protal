@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block body %}
+<!-- HOME PAGE: search form + list of items -->
+
+<div class="card">
+    <form method="get">
+        <div class="row">
+            <input name="q" placeholder="Search keyword" value="{{ request.args.get('q', '') }}">
+            <select name="type">
+                <option value="">Lost &amp; Found</option>
+                <option>Lost</option>
+                <option>Found</option>
+            </select>
+            <select name="category">
+                <option value="">All categories</option>
+                {% for c in categories %}<option>{{ c }}</option>{% endfor %}
+            </select>
+            <input name="location" placeholder="Location" value="{{ request.args.get('location', '') }}">
+            <input type="date" name="date" value="{{ request.args.get('date', '') }}">
+        </div>
+        <button>Search</button>
+        <a class="btn" href="{{ url_for('index') }}">Clear</a>
+    </form>
+</div>
+
+<!-- One box for every item found -->
+{% for i in items %}
+<div class="card">
+    <span class="tag {{ i.type }}">{{ i.type }}</span>
+    <span class="tag {{ i.status|replace(' ', '') }}">{{ i.status }}</span>
+    <h3><a href="{{ url_for('item_detail', item_id=i.id) }}">{{ i.title }}</a></h3>
+    {{ i.category }} &middot; {{ i.location }} &middot; {{ i.item_date }}
+</div>
+{% else %}
+<div class="card">No items found.</div>
+{% endfor %}
+{% endblock %}

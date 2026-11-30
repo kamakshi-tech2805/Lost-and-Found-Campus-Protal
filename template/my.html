@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block body %}
+<!-- MY ACTIVITY PAGE: the student's own posts and claims -->
+<div class="card">
+    <h3>My posts</h3>
+    <table>
+        <tr><th>Title</th><th>Type</th><th>Status</th></tr>
+        {% for i in items %}
+        <tr>
+            <td><a href="{{ url_for('item_detail', item_id=i.id) }}">{{ i.title }}</a></td>
+            <td>{{ i.type }}</td>
+            <td>{{ i.status }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No posts yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h3>My claims</h3>
+    <table>
+        <tr><th>Item</th><th>Status</th><th>Date</th></tr>
+        {% for c in claims %}
+        <tr><td>{{ c.title }}</td><td>{{ c.status }}</td><td>{{ c.created_at }}</td></tr>
+        {% else %}
+        <tr><td colspan="3">No claims yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

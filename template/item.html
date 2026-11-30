@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block body %}
+<!-- ITEM PAGE: details, claim form and possible matches -->
+
+<div class="card">
+    <span class="tag {{ item.type }}">{{ item.type }}</span>
+    <span class="tag {{ item.status|replace(' ', '') }}">{{ item.status }}</span>
+    <h2>{{ item.title }}</h2>
+    <p>{{ item.category }} &middot; {{ item.location }} &middot; {{ item.item_date }}</p>
+    <p>{{ item.description or 'No description.' }}</p>
+    <!-- The secret detail is NOT shown here on purpose -->
+</div>
+
+<!-- Claim box: only for a student (not admin, not the person who posted it)
+     and only while the item is still "Found" -->
+{% if item.type == 'Found' and item.status == 'Found' and user and user.role != 'admin' and user.id != item.poster_id %}
+<div class="card">
+    <h3>Claim this item</h3>
+    {% if user.flagged %}
+        <p>Your account is flagged after {{ max_rej }} rejected claims. Please contact the admin.</p>
+    {% else %}
+        <form method="post" action="{{ url_for('claim', item_id=item.id) }}">
+            Describe the secret detail only the owner would know
+            <input name="answer">
+            <button>Submit claim</button>
+        </form>
+    {% endif %}
+</div>
+{% elif item.type == 'Found' and item.status == 'Found' and not user %}
+<div class="card"><a href="{{ url_for('login') }}">Log in</a> to claim this item.</div>
+{% endif %}
+
+<!-- Possible matches list -->
+<div class="card">
+    <h3>Possible matches (same category and location, within {{ match_days }} days)</h3>
+    {% for m in matches %}
+        <p>
+            <span class="tag {{ m.type }}">{{ m.type }}</span>
+            <a href="{{ url_for('item_detail', item_id=m.id) }}">{{ m.title }}</a>
+            &middot; {{ m.item_date }}
+        </p>
+    {% else %}
+        <p>No possible matches yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

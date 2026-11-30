@@ -1,0 +1,38 @@
+<!-- BASE PAGE: every other page copies this layout (navigation bar + messages) -->
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lost and Found Campus Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation bar: the links change depending on who is logged in -->
+    <nav>
+        <span class="brand">Lost &amp; Found Portal</span>
+        <a href="{{ url_for('index') }}">Browse</a>
+        {% if user %}
+            <a href="{{ url_for('post_item') }}">Post Item</a>
+            <a href="{{ url_for('my_activity') }}">My Activity</a>
+            {% if user.role == 'admin' %}
+                <a href="{{ url_for('admin') }}">Admin</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}">Logout ({{ user.name }})</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+
+    <main>
+        <!-- Success / error messages sent from app.py using flash() -->
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+
+        <!-- The content of each page goes here -->
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>
